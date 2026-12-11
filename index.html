@@ -8,6 +8,9 @@
 <meta name="description" content="SwapSix: an alternative keyboard layout that swaps six pairs of QWERTY keys, optimising for minimal change and maximum ergonomics.">
 <link rel="icon" href="data:,">
 <meta name="color-scheme" content="light dark">
+<script>document.querySelector('meta[name=color-scheme]').content = localStorage.theme || 'light dark'</script>
+<style id="reset">*, ::before, ::after { all: revert !important }</style>
+<script>document.getElementById('reset').disabled = localStorage.style !== 'plain'</script>
 </head>
 <body>
 
@@ -18,9 +21,9 @@
 <h1>SwapSix</h1>
 <p><i>A keyboard layout optimising for minimal change and maximum ergonomics.</i></p>
 <p><a href="#layout">layout</a>&nbsp;&nbsp;•&nbsp;&nbsp;
-<a href="#install">install</a>&nbsp;&nbsp;•&nbsp;&nbsp;
 <a href="#compare">compare</a>&nbsp;&nbsp;•&nbsp;&nbsp;
-<a href="#improvement">improvement</a></p>
+<a href="#improvement">improvement</a>&nbsp;&nbsp;•&nbsp;&nbsp;
+<a href="#install">install</a></p>
 </center>
 </header>
 
@@ -63,40 +66,6 @@ I call it <b><i>SwapSix</i></b>.</p>
 
 <br>
 
-<h2 id="install">Install on Windows</h2>
-
-<p>SwapSix runs as an <a href="https://www.autohotkey.com/">AutoHotkey</a> script. The old
-Windows installer has been removed.</p>
-
-<ol>
-  <li>Install AutoHotkey</li>
-  <li>Save the script below as <code>SwapSix.ahk</code> and double-click it</li>
-  <li>Practice at <a href="https://www.keybr.com/">keybr.com</a></li>
-</ol>
-
-<pre>
-; SwapSix keyboard layout
-e::d
-d::e
-t::f
-f::t
-i::k
-k::i
-o::l
-l::o
-n::j
-j::n
-; SC027 is the semicolon key
-p::SC027
-SC027::p
-</pre>
-
-<p>To pause or quit, right-click the AutoHotkey icon in the system tray. To start SwapSix
-with Windows, press <kbd>Win</kbd>+<kbd>R</kbd>, open <code>shell:startup</code>, and put a
-shortcut to <code>SwapSix.ahk</code> there.</p>
-
-<br>
-
 <h2 id="compare">Compare</h2>
 
 <p>Heatmaps of key presses on each layout. The warmer the key, the more it is pressed.</p>
@@ -136,13 +105,60 @@ shortcut to <code>SwapSix.ahk</code> there.</p>
 <p>Week 2</p>
 <p><img src="images/keys-week-2.png" width="100%" loading="lazy" alt="Learning progress for each key after week 2"></p>
 
+<br>
+
+<h2 id="install">Install on Windows</h2>
+
+<p>SwapSix runs as an <a href="https://www.autohotkey.com/">AutoHotkey</a> script. The old
+Windows installer has been removed.</p>
+
+<ol>
+  <li>Install AutoHotkey</li>
+  <li>Save the script below as <code>SwapSix.ahk</code> and double-click it</li>
+  <li>Practice at <a href="https://www.keybr.com/">keybr.com</a></li>
+</ol>
+
+<pre>
+; SwapSix keyboard layout
+e::d
+d::e
+t::f
+f::t
+i::k
+k::i
+o::l
+l::o
+n::j
+j::n
+; SC027 is the semicolon key
+p::SC027
+SC027::p
+</pre>
+
+<p>To pause or quit, right-click the AutoHotkey icon in the system tray. To start SwapSix
+with Windows, press <kbd>Win</kbd>+<kbd>R</kbd>, open <code>shell:startup</code>, and put a
+shortcut to <code>SwapSix.ahk</code> there.</p>
+
 <footer>
 <hr>
 
-<p><small>Last updated 2026-12-11 ・ <a href="https://github.com/Zaffer/SwapSix">source on GitHub</a> ・ ▲ <a href="#">top</a></small></p>
+<p><small>Last updated 2026-12-11 ・ <a href="https://github.com/Zaffer/SwapSix">source on GitHub</a> ・ <label><input type="radio" name="theme" id="light"> light /</label>
+<label><input type="radio" name="theme" id="dark"> dark</label> ・ <label><input type="radio" name="style" id="style" checked> style /</label> <label><input type="radio" name="style" id="plain"> plain</label> ・ ▲ <a href="#">top</a></small></p>
 </footer>
 
 </td><td></td></tr></table>
+
+<script type="module">
+const scheme = document.querySelector('meta[name=color-scheme]')
+document.getElementById('light').onchange = () => scheme.content = localStorage.theme = 'light'
+document.getElementById('dark').onchange = () => scheme.content = localStorage.theme = 'dark'
+document.getElementById(localStorage.theme)?.click()
+
+const reset = document.getElementById('reset')
+document.getElementById('style').onchange = () => { reset.disabled = true; localStorage.style = 'style' }
+document.getElementById('plain').onchange = () => { reset.disabled = false; localStorage.style = 'plain' }
+document.getElementById(localStorage.style)?.click()
+</script>
 
 </body>
 </html>
