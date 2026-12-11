@@ -1,0 +1,148 @@
+<!doctype html>
+<!-- plain-site: no CSS. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SwapSix keyboard layout</title>
+<meta name="description" content="SwapSix: an alternative keyboard layout that swaps six pairs of QWERTY keys, optimising for minimal change and maximum ergonomics.">
+<link rel="icon" href="data:,">
+<meta name="color-scheme" content="light dark">
+</head>
+<body>
+
+<table width="100%" cellpadding="0" cellspacing="0" role="presentation"><tr><td></td><td width="720">
+
+<header>
+<center>
+<h1>SwapSix</h1>
+<p><i>A keyboard layout optimising for minimal change and maximum ergonomics.</i></p>
+<p><a href="#layout">layout</a>&nbsp;&nbsp;•&nbsp;&nbsp;
+<a href="#install">install</a>&nbsp;&nbsp;•&nbsp;&nbsp;
+<a href="#compare">compare</a>&nbsp;&nbsp;•&nbsp;&nbsp;
+<a href="#improvement">improvement</a></p>
+</center>
+</header>
+
+<br>
+
+<h2 id="layout">Layout</h2>
+
+<p>What is the minimum number of key positions that need to change the minimum amount in
+order to get the maximum benefit in typing efficiency? Somewhere in between
+<a href="http://www.minimak.org/">Minimak</a> and
+<a href="https://www.keyboard-design.com/letterlayout.html?layout=qwerty-row-swap.en.ansi">RowSwap</a>;
+I call it <b><i>SwapSix</i></b>.</p>
+
+<p><img src="images/swapsix-layout.png" width="100%" alt="The SwapSix layout on a keyboard, with red arrows marking the six swaps"></p>
+
+<table border="1" cellpadding="6" cellspacing="0">
+<tr><th align="left">Swap</th><th align="left">Finger</th></tr>
+<tr><td><kbd>E</kbd> ↔ <kbd>D</kbd></td><td>left middle</td></tr>
+<tr><td><kbd>T</kbd> ↔ <kbd>F</kbd></td><td>left index</td></tr>
+<tr><td><kbd>N</kbd> ↔ <kbd>J</kbd></td><td>right index</td></tr>
+<tr><td><kbd>I</kbd> ↔ <kbd>K</kbd></td><td>right middle</td></tr>
+<tr><td><kbd>O</kbd> ↔ <kbd>L</kbd></td><td>right ring</td></tr>
+<tr><td><kbd>P</kbd> ↔ <kbd>;</kbd></td><td>right little</td></tr>
+</table>
+
+<ul>
+  <li>Only six pairs of keys swap</li>
+  <li>Swapped keys use the same finger</li>
+  <li>All basic keyboard shortcuts are maintained (<kbd>Ctrl</kbd>+<kbd>Z</kbd>, <kbd>X</kbd>, <kbd>C</kbd>, <kbd>V</kbd>, <kbd>A</kbd>, <kbd>S</kbd>)</li>
+  <li>Not necessary to change keys visually:
+    <ul>
+      <li>Keys only swap one place up or down</li>
+      <li>You can still look at your Qwerty keyboard</li>
+      <li>Keys are close enough to your phone's layout</li>
+    </ul>
+  </li>
+</ul>
+
+<p>Watch the journey: <a href="https://www.youtube.com/watch?v=9JMhIDGfquU">SwapSix on YouTube</a></p>
+
+<br>
+
+<h2 id="install">Install on Windows</h2>
+
+<p>SwapSix runs as an <a href="https://www.autohotkey.com/">AutoHotkey</a> script. The old
+Windows installer has been removed.</p>
+
+<ol>
+  <li>Install AutoHotkey</li>
+  <li>Save the script below as <code>SwapSix.ahk</code> and double-click it</li>
+  <li>Practice at <a href="https://www.keybr.com/">keybr.com</a></li>
+</ol>
+
+<pre>
+; SwapSix keyboard layout
+e::d
+d::e
+t::f
+f::t
+i::k
+k::i
+o::l
+l::o
+n::j
+j::n
+; SC027 is the semicolon key
+p::SC027
+SC027::p
+</pre>
+
+<p>To pause or quit, right-click the AutoHotkey icon in the system tray. To start SwapSix
+with Windows, press <kbd>Win</kbd>+<kbd>R</kbd>, open <code>shell:startup</code>, and put a
+shortcut to <code>SwapSix.ahk</code> there.</p>
+
+<br>
+
+<h2 id="compare">Compare</h2>
+
+<p>Heatmaps of key presses on each layout. The warmer the key, the more it is pressed.</p>
+
+<h3>QWERTY</h3>
+<p><img src="images/qwerty.png" width="100%" loading="lazy" alt="Heatmap of key presses on QWERTY"></p>
+
+<h3>Minimak 8</h3>
+<p><img src="images/minimak-8.png" width="100%" loading="lazy" alt="Heatmap of key presses on Minimak 8"></p>
+
+<h3>Minimak 12</h3>
+<p><img src="images/minimak-12.png" width="100%" loading="lazy" alt="Heatmap of key presses on Minimak 12"></p>
+
+<h3>RowSwap</h3>
+<p><img src="images/rowswap.png" width="100%" loading="lazy" alt="Heatmap of key presses on RowSwap"></p>
+
+<h3>SwapSix</h3>
+<p><img src="images/swapsix.png" width="100%" loading="lazy" alt="Heatmap of key presses on SwapSix"></p>
+
+<br>
+
+<h2 id="improvement">Improvement</h2>
+
+<h3>Speed</h3>
+
+<p>Week 1</p>
+<p><img src="images/speed-week-1.png" width="100%" loading="lazy" alt="Typing speed against all keybr.com users after week 1: 15 to 20 words per minute"></p>
+
+<p>Week 2</p>
+<p><img src="images/speed-week-2.png" width="100%" loading="lazy" alt="Typing speed against all keybr.com users after week 2: 34 to 52 words per minute"></p>
+
+<h3>Keys</h3>
+
+<p>Week 1</p>
+<p><img src="images/keys-week-1.png" width="100%" loading="lazy" alt="Learning progress for each key after week 1"></p>
+
+<p>Week 2</p>
+<p><img src="images/keys-week-2.png" width="100%" loading="lazy" alt="Learning progress for each key after week 2"></p>
+
+<footer>
+<hr>
+
+<p><small>Last updated 2026-12-11 ・ <a href="https://github.com/Zaffer/SwapSix">source on GitHub</a> ・ ▲ <a href="#">top</a></small></p>
+</footer>
+
+</td><td></td></tr></table>
+
+</body>
+</html>
